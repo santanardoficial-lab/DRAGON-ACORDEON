@@ -1,0 +1,26 @@
+name: Compilar VST3
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-2022
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v5
+
+      - name: Configurar
+        run: cmake -B build -A x64
+
+      - name: Compilar
+        run: cmake --build build --config Release --parallel
+
+      - name: Guardar el plugin
+        uses: actions/upload-artifact@v6
+        with:
+          name: DragonAcordeon-VST3-Windows
+          path: build/DragonAcordeon_artefacts/Release/VST3/
+          if-no-files-found: error
